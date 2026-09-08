@@ -46,7 +46,7 @@
   margin: 0;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1;
   color: var(--font-color, #044a87);
   text-align: center;

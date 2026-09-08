@@ -1,0 +1,53 @@
+/* Figma HUD-btn — btn-default / btn-hover / btn-pressed */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 90px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: var(--font-color);
+  overflow: visible;
+}
+
+.label {
+  font-family: var(--font-primary);
+  font-size: var(--font-med);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Figma btn-hover — panel/selected fill, font-color-alt */
+.root:hover,
+.root:focus-visible {
+  background: var(--panel-selected);
+  color: var(--font-color-alt);
+}
+
+/* Figma btn-pressed — panel/selected @ 50%, full white label */
+.root:active {
+  background: color-mix(in srgb, var(--panel-selected) 50%, transparent);
+  color: var(--font-color-alt);
+}
+
+/* Mid / narrow HUD instances — 80×12 */
+@media (max-width: 1024px) {
+  .root {
+    width: 80px;
+    height: 12px;
+  }
+}

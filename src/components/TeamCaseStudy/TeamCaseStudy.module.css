@@ -2,7 +2,7 @@
   margin: 0;
   padding-left: 33px;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
 }
 

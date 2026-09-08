@@ -1,42 +1,51 @@
+/* Figma blurbs — >1024 | 920-1024 | <920 */
+
 .root {
   width: 100%;
   color: var(--font-color);
   background: var(--panel-base);
-  font-family: var(--font-secondary);
+  font-family: var(--font-primary);
   box-sizing: border-box;
   padding: 80px 30px 100px;
 }
 
 .blurbs {
-  display: grid;
-  grid-template-columns: repeat(3, 400px);
-  align-items: start;
-  justify-content: center;
-  gap: 15px;
-  width: min(1230px, calc(100vw - 50px));
+  width: 100%;
+  max-width: 1230px;
   margin-inline: auto;
 }
 
+/* Figma blurb-block — horizontal, gap 15 */
+.blurbBlock {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Figma blurb — 400 wide on >1024; shrinks if viewport is tighter */
 .blurb {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 400px;
-  font-family: var(--font-primary);
-  font-size: 16px;
-  line-height: 27px;
+  flex: 1 1 0;
+  max-width: 400px;
+  min-width: 0;
+  width: auto;
   opacity: 0;
   transform: translateX(var(--anim-slide-distance));
   animation: blurbReveal var(--anim-slide-in) var(--anim-ease-out) forwards;
 }
 
-.blurbBubble {
+/* Figma balloon — pad 30/15, radius 40 */
+.balloon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 400px;
-  min-height: 135px;
+  width: 100%;
   border-radius: 40px;
   padding: 30px 15px;
   background: #fff;
@@ -47,19 +56,17 @@
 .blurbTail {
   display: block;
   width: 301px;
+  max-width: 100%;
   height: 43px;
   flex-shrink: 0;
 }
 
-.blurbTall .blurbBubble {
-  min-height: 400px;
-}
-
 .quoteMark {
   flex: 0 0 33px;
+  width: 33px;
   align-self: stretch;
   font-family: var(--font-primary);
-  font-size: 54px;
+  font-size: 60px;
   font-weight: 700;
   line-height: 38px;
 }
@@ -68,15 +75,19 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 317px;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  max-width: 317px;
   padding-inline: 10px;
-  line-height: 27px;
+  box-sizing: border-box;
+  font-size: var(--font-med);
+  line-height: normal;
 }
 
 .blurbBody p {
   margin: 0;
   width: 100%;
-  line-height: 27px;
 }
 
 .attribution {
@@ -85,7 +96,7 @@
   align-items: flex-end;
   gap: 0;
   width: 100%;
-  line-height: 27px;
+  line-height: 20px;
   text-align: right;
 }
 
@@ -109,18 +120,43 @@
   }
 }
 
-@media (max-width: 900px) {
+/* Figma blurbs 920-1024 — fill columns (no 400 max), balloon/text fill */
+@media (min-width: 920px) and (max-width: 1024px) {
+  .blurbs {
+    max-width: none;
+  }
+
+  .blurb {
+    max-width: none;
+  }
+
+  .blurbBody {
+    max-width: none;
+  }
+}
+
+/* Figma blurbs <920 — stack, gap spacing-xl (30) */
+@media (max-width: 919px) {
   .root {
     padding: 60px 24px 80px;
   }
 
   .blurbs {
-    width: 100%;
-    grid-template-columns: 1fr;
+    max-width: none;
   }
 
-  .blurb,
-  .blurbBubble {
+  .blurbBlock {
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .blurb {
+    flex: none;
     width: 100%;
+    max-width: none;
+  }
+
+  .blurbBody {
+    max-width: none;
   }
 }

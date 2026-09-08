@@ -28,9 +28,9 @@
 .downloadLabel {
   flex-shrink: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 500;
-  line-height: 38px;
+  line-height: var(--font-line-spacing);
   color: #fff;
   white-space: nowrap;
 }
@@ -48,7 +48,7 @@
   background: var(--panel-base);
   color: #004e59;
   font-family: var(--font-primary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -107,7 +107,7 @@
   font-family: var(--font-primary);
   font-size: 55px;
   font-weight: 700;
-  line-height: 38px;
+  line-height: var(--font-line-spacing);
   color: #000;
 }
 
@@ -119,9 +119,9 @@
   margin: 0;
   max-width: 820px;
   font-family: var(--font-primary);
-  font-size: 26px;
+  font-size: var(--font-h3);
   font-weight: 700;
-  line-height: 38px;
+  line-height: var(--font-line-spacing);
   color: #000;
   white-space: pre-wrap;
 }
@@ -132,9 +132,9 @@
   align-items: flex-end;
   flex-shrink: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-style: normal;
-  line-height: 38px;
+  line-height: var(--font-line-spacing);
   color: #000;
   text-align: right;
   white-space: nowrap;
@@ -159,9 +159,9 @@
 .bio p {
   margin: 0;
   font-family: var(--font-primary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 500;
-  line-height: 30px;
+  line-height: var(--font-line-spacing);
   color: #000;
   white-space: pre-wrap;
 }
@@ -169,7 +169,7 @@
 .sectionHeading {
   margin: 0;
   font-family: var(--font-primary);
-  font-size: 38px;
+  font-size: var(--font-h1);
   font-weight: 700;
   line-height: normal;
   color: var(--font-color, var(--font-color));
@@ -202,9 +202,9 @@
 .skillHeading {
   margin: 0;
   font-family: var(--font-primary);
-  font-size: 26px;
+  font-size: var(--font-h3);
   font-weight: 700;
-  line-height: 38px;
+  line-height: var(--font-line-spacing);
   color: #000;
 }
 
@@ -212,7 +212,7 @@
   margin: 0;
   padding-inline: 22px;
   font-family: var(--font-primary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 500;
   line-height: normal;
   color: #000;
@@ -232,8 +232,8 @@
   gap: 10px;
   align-items: center;
   font-family: var(--font-primary);
-  font-size: 26px;
-  line-height: 38px;
+  font-size: var(--font-h3);
+  line-height: var(--font-line-spacing);
   white-space: nowrap;
 }
 
@@ -260,9 +260,9 @@
 .jobBody p {
   margin: 0 0 0.75em;
   font-family: var(--font-primary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 500;
-  line-height: 30px;
+  line-height: var(--font-line-spacing);
   color: #000;
 }
 
@@ -279,9 +279,9 @@
 .jobBody li {
   margin-left: 33px;
   font-family: var(--font-primary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 500;
-  line-height: 30px;
+  line-height: var(--font-line-spacing);
   color: #000;
 }
 
@@ -301,8 +301,8 @@
   gap: 10px;
   align-items: center;
   font-family: var(--font-primary);
-  font-size: 26px;
-  line-height: 38px;
+  font-size: var(--font-h3);
+  line-height: var(--font-line-spacing);
   white-space: nowrap;
 }
 

@@ -1,0 +1,319 @@
+/* Figma project-tile — lg-up / lg-over (master); sm via 920–1024 media */
+
+.root {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 680px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--font-color);
+  background: var(--panel-base);
+  overflow: hidden;
+}
+
+.layer {
+  box-sizing: border-box;
+}
+
+.layerUp {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* Figma lg-up — pad 30 */
+  padding: 30px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--anim-module-load-fade) var(--anim-ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.layerHover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  background: var(--panel-selected);
+  color: var(--font-color-alt);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    opacity var(--anim-module-unload-fade) var(--anim-ease-out),
+    visibility 0ms linear var(--anim-module-unload-fade);
+}
+
+.root:hover .layerUp,
+.root:focus-visible .layerUp,
+.root[data-selected] .layerUp {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--anim-module-unload-fade) var(--anim-ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.root:hover .layerHover,
+.root:focus-visible .layerHover,
+.root[data-selected] .layerHover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--anim-module-load-fade) var(--anim-ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.mainBlock {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  padding-block: 10px;
+  box-sizing: border-box;
+}
+
+/* Figma static — gap 24, px 20 */
+.static {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+/* Figma hover — gap 30 */
+.hover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0;
+  width: 100%;
+  min-height: calc(var(--font-h1) * 1.1 * 2);
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: var(--font-h1);
+  line-height: 1.1;
+  letter-spacing: -0.76px;
+  text-align: center;
+  color: var(--font-color);
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleHover {
+  margin: 0;
+  width: 100%;
+  max-width: 344px;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: var(--font-h1);
+  line-height: 1.1;
+  letter-spacing: -0.76px;
+  text-align: center;
+  color: var(--font-color-alt);
+}
+
+/* Figma img — fill container, max 280×282, radius 20; scales with tile */
+.img {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 280px;
+  max-height: 282px;
+  aspect-ratio: 280 / 282.323;
+  height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.imgBorder {
+  border: 1px solid var(--panel-stroke);
+  box-sizing: border-box;
+}
+
+.img img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+.project {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-secondary);
+  font-size: var(--font-lg);
+  font-weight: 400;
+  line-height: var(--font-line-spacing);
+  letter-spacing: -0.09px;
+  text-align: center;
+  color: var(--font-color);
+  font-synthesis: none;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.results {
+  width: 100%;
+  max-width: 345px;
+  font-family: var(--font-secondary);
+  font-size: var(--font-lg);
+  font-weight: 400;
+  line-height: var(--font-line-spacing);
+  letter-spacing: -0.09px;
+  text-align: left;
+  color: var(--font-color-alt);
+  font-synthesis: none;
+}
+
+.resultsLead {
+  margin: 0 0 0.25em;
+}
+
+.resultsList {
+  margin: 0;
+  padding: 0;
+  list-style: disc;
+}
+
+.resultsList li {
+  margin-left: 33px;
+}
+
+.resultsList li + li {
+  margin-top: 0.25em;
+}
+
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 20px;
+}
+
+.readMore {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 137px;
+  height: 50px;
+  border-radius: var(--button-radius);
+  background: var(--panel-base);
+  overflow: hidden;
+}
+
+.readMoreHighlight {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 137px;
+  height: 40px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.readMoreLabel {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: var(--font-h4);
+  line-height: 1;
+  color: var(--panel-selected);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layerUp,
+  .layerHover {
+    transition: none;
+  }
+}
+
+/* Figma project-tile sm + projects tiles-sm */
+@media (min-width: 920px) and (max-width: 1024px) {
+  .root {
+    min-height: 640px;
+  }
+
+  .layerUp,
+  .layerHover {
+    padding: 10px 30px;
+  }
+
+  .mainBlock {
+    padding-block: 10px;
+  }
+
+  .static {
+    gap: 20px;
+  }
+
+  .hover {
+    gap: 10px;
+  }
+
+  /* Figma sm-up img — fill, max 250×252 */
+  .img {
+    max-width: 250px;
+    max-height: 252px;
+    aspect-ratio: 250 / 252.074;
+  }
+}
+
+/* Stacked full-width instances */
+@media (max-width: 919px) {
+  .root {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+  }
+}

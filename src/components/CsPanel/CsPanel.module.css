@@ -108,7 +108,7 @@
   margin: 0;
   padding-left: 1.5em;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
   color: var(--font-color);
   list-style: disc;

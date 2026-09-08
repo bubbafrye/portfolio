@@ -21,7 +21,7 @@ export type CaseStudySummaryProps = {
   onToggle?: () => void;
 };
 
-/** Collapsed hero — Figma main-block inside a11y/park collapsed variants. */
+/** Expanded / overview hero — Figma main-block (responsive across breakpoints). */
 export function CaseStudySummary({
   title,
   project,
@@ -41,7 +41,7 @@ export function CaseStudySummary({
 }: CaseStudySummaryProps) {
   return (
     <div className={styles.mainBlock} data-figma-name="main-block">
-      <div className={styles.imageCol}>
+      <div className={styles.imageCol} data-figma-name="image">
         <div
           className={[
             styles.imageWrap,
@@ -57,23 +57,23 @@ export function CaseStudySummary({
         </div>
       </div>
 
-      <div className={styles.content} data-figma-name="Content">
-        <div className={styles.text} data-figma-name="Text">
-          <h2 className={styles.title}>{title}</h2>
-          {(intro || project) && (
-            <div className={styles.meta} data-font={metaFont}>
-              {intro ? (
-                <p>{intro}</p>
-              ) : (
-                <p>
-                  <span className={styles.label}>Project</span>
-                  <span className={styles.value}>: {project}</span>
-                </p>
-              )}
-            </div>
-          )}
-        </div>
+      <div className={styles.header} data-figma-name="Text">
+        <h2 className={styles.title}>{title}</h2>
+        {(intro || project) && (
+          <div className={styles.meta} data-font={metaFont}>
+            {intro ? (
+              <p>{intro}</p>
+            ) : (
+              <p>
+                <span className={styles.label}>Project</span>
+                <span className={styles.value}>: {project}</span>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
 
+      <div className={styles.body} data-figma-name="Content">
         {(resultsContent || (results && results.length > 0)) && (
           <div className={styles.results}>
             <p className={styles.label}>{resultsLabel}</p>

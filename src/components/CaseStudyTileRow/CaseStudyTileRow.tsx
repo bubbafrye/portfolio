@@ -6,6 +6,7 @@ type CaseStudyTileRowProps = {
   children: ReactNode;
 };
 
+/** Figma teams-tools row (horizontal tiles). Projects use `Projects`. */
 export const CaseStudyTileRow = forwardRef<HTMLDivElement, CaseStudyTileRowProps>(function CaseStudyTileRow(
   { name, children },
   ref,

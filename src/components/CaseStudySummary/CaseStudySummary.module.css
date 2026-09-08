@@ -1,16 +1,23 @@
 .mainBlock {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "image header"
+    "image body";
+  column-gap: 10px;
+  row-gap: 25px;
+  align-items: start;
   padding: 20px 0;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .imageCol {
-  flex-shrink: 0;
+  grid-area: image;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .imageWrap {
@@ -52,21 +59,24 @@
   border-radius: 30px;
 }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  width: min(831px, 100%);
-  padding: 10px 30px;
-  flex: 1;
-  min-width: 0;
-}
-
-.text {
+.header {
+  grid-area: header;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 718px;
+  min-width: 0;
+  padding: 10px 30px 0;
+  box-sizing: border-box;
+}
+
+.body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  min-width: 0;
+  padding: 0 30px 10px;
+  box-sizing: border-box;
 }
 
 .title {
@@ -81,7 +91,7 @@
 
 .meta {
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
   letter-spacing: -0.11px;
   color: var(--font-color, #044a87);
@@ -110,7 +120,7 @@
   min-width: 0;
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
   letter-spacing: -0.11px;
   color: var(--font-color, #044a87);
@@ -126,7 +136,7 @@
 
 .results {
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
   letter-spacing: -0.11px;
   color: var(--font-color, #044a87);
@@ -153,21 +163,56 @@
   width: 100%;
 }
 
-@media (max-width: 900px) {
+/* 920–1024: title/project full width, then image + body row */
+@media (min-width: 920px) and (max-width: 1024px) {
   .mainBlock {
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "image body";
+    column-gap: 0;
+    row-gap: 10px;
   }
 
   .imageWrap {
-    width: min(388px, 100%);
-    height: auto;
-    aspect-ratio: 388 / 391;
+    width: 250px;
+    height: 252px;
   }
 
-  .content {
+  .header {
+    padding: 0;
+    gap: 10px;
+  }
+
+  .body {
+    padding: 10px 30px;
+  }
+}
+
+/* <920: stacked image flex container, then copy */
+@media (max-width: 919px) {
+  .mainBlock {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "image"
+      "header"
+      "body";
+    row-gap: 10px;
+  }
+
+  .imageCol {
     width: 100%;
-    padding-inline: 0;
+  }
+
+  .imageWrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 544px;
+  }
+
+  .header,
+  .body {
+    padding-inline: 30px;
   }
 }

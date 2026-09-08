@@ -1,17 +1,15 @@
 const base = import.meta.env.BASE_URL;
 
+/** Figma `project-tile` instance content. */
 export type ProjectTileConfig = {
-  layout: "project";
   id: "a11y" | "park" | "blast";
-  title: string | readonly string[];
+  title: readonly [string, string];
   project: string;
   results: readonly string[];
   heroImage: string;
   heroImageAlt: string;
-  heroImageLayers?: readonly string[];
-  heroImageFlip?: boolean;
-  heroImageRounded?: boolean;
-  heroImageBorder?: boolean;
+  /** Match Figma instance: park/blast img stroke; a11y none. */
+  heroBorder?: boolean;
 };
 
 export type HorizontalTileConfig = {
@@ -25,13 +23,12 @@ export type HorizontalTileConfig = {
   heroImageBorder?: boolean;
 };
 
-export type CaseStudyTileConfig = ProjectTileConfig | HorizontalTileConfig;
+export type CaseStudyTileConfig = HorizontalTileConfig;
 
-export const PROJECT_TILES: readonly CaseStudyTileConfig[] = [
+export const PROJECT_TILES: readonly ProjectTileConfig[] = [
   {
-    layout: "project",
     id: "a11y",
-    title: "DreamBox Accessibility",
+    title: ["DreamBox", "Accessibility"],
     project:
       "Redesign the DreamBox Math K-8 platform to achieve WCAG 2.1 AA compliance while preserving hundreds of unique learning experiences.",
     results: [
@@ -39,14 +36,11 @@ export const PROJECT_TILES: readonly CaseStudyTileConfig[] = [
       "$4M in ARR protected, with another $1.5M in expansions.",
       "Opened an additional 80% market share for available RFP.",
     ],
-    // Hero PNGs: illustration nodes only — see scripts/figma-asset-manifest.json
     heroImage: `${base}assets/tiles/a11y-tile.png`,
     heroImageAlt:
       "Illustration of a laptop with an accessibility icon surrounded by colorful puzzle pieces representing speech, vision, keyboard, and hearing accessibility.",
-    heroImageFlip: true,
   },
   {
-    layout: "project",
     id: "park",
     title: ["Reading", "Park"],
     project: "Build out an adaptive K-2 Reading solution to complement the existing Math product.",
@@ -55,16 +49,14 @@ export const PROJECT_TILES: readonly CaseStudyTileConfig[] = [
       "High engagement with Student NPS gaining 9 pts avg. YoY for three years, with Product NPS gaining 11 points.",
       ">70% Satisfaction rating from educator surveys since 2023/24 SY release.",
     ],
-    heroImage: `${base}assets/tiles/park-bg.png`,
-    heroImageLayers: [`${base}assets/tiles/park-bg.png`, `${base}assets/tiles/park-fg.png`],
+    heroImage: `${base}assets/tiles/park-tile.png`,
     heroImageAlt:
       "Reading Park project tile showing colorful cartoon monsters in front of a laptop and a wooden sign that reads 'Reading Park'.",
-    heroImageRounded: true,
+    heroBorder: true,
   },
   {
-    layout: "project",
     id: "blast",
-    title: "Fairway Solitaire: Blast",
+    title: ["Fairway:", "Blast"],
     project:
       "Adapt the casual solitaire mechanic of Fairway Solitaire to a saga-style level progression with power-ups, collections and tournament play.",
     results: [
@@ -72,15 +64,9 @@ export const PROJECT_TILES: readonly CaseStudyTileConfig[] = [
       "4.8 avg rating across app stores",
       "Leveraged as test bed for many social mechanics throughout internal studio.",
     ],
-    heroImage: `${base}assets/tiles/blast-bg.png`,
-    heroImageLayers: [
-      `${base}assets/tiles/blast-bg.png`,
-      `${base}assets/tiles/blast-mid.png`,
-      `${base}assets/tiles/blast-fg.png`,
-    ],
+    heroImage: `${base}assets/tiles/blast-tile.png`,
     heroImageAlt: "Game logo for Fairway Solitaire: Blast featuring bold 3D lettering on a yellow gradient background.",
-    heroImageRounded: true,
-    heroImageBorder: true,
+    heroBorder: true,
   },
 ] as const;
 

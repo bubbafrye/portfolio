@@ -155,7 +155,7 @@ export function HomeModule({ onNavigate, onOpenResume, onScrollToBlurbs }: HomeM
             <p>Let’s build something together.</p>
             <ContactButtons onOpenResume={onOpenResume} />
             <button className={styles.blurbsButton} type="button" onClick={onScrollToBlurbs}>
-              Check out what these folks say...
+              Look what these folks say...
             </button>
           </aside>
         </div>

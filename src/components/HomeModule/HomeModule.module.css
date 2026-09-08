@@ -1,50 +1,61 @@
 .root {
   width: 100%;
-  min-height: 691px;
   color: var(--font-color);
   background: var(--panel-base);
   font-family: var(--font-secondary);
 }
 
+/* Figma home on main-page stretches full width; internal content stays 960 */
 .inner {
   display: flex;
   flex-direction: column;
+  align-items: center;
   width: 100%;
-  max-width: 1280px;
   margin-inline: auto;
-  padding: 150px 30px;
+  padding: 100px 110px;
+  box-sizing: border-box;
 }
 
+/* Figma content — 960×391, gap 50 */
 .content {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  height: 391px;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 960px;
 }
 
+/* Figma left — 510 wide */
 .leftBlock {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 26px;
-  width: 735px;
-  height: 100%;
-  padding: 20px 110px;
+  flex: 0 0 510px;
+  width: 510px;
+  max-width: 510px;
+  min-width: 0;
+  padding: 20px 0;
+  box-sizing: border-box;
 }
 
 .leftBlock h1,
 .rightBlock h2 {
   margin: 0;
+  width: 100%;
   font-family: var(--font-primary);
-  font-size: 38px;
+  font-size: var(--font-h1);
   font-weight: 700;
-  line-height: 38px;
+  /* Figma home h1 line-height is 40px */
+  line-height: 40px;
   letter-spacing: 0;
 }
 
 .introCopy {
-  font-size: 22px;
-  line-height: 38px;
+  width: 100%;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
 }
 
 .introCopy p,
@@ -53,38 +64,44 @@
   margin: 0;
 }
 
+/* Figma links — left stroke panel/accent-dark 3px, pad 20 inline */
 .linksBlock {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  width: 100%;
   padding-inline: 20px;
-  border-left: 3px solid rgba(4, 74, 135, 0.2);
-  font-size: 22px;
-  line-height: 38px;
+  border-left: 3px solid var(--panel-accent-dark);
+  box-sizing: border-box;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
 }
 
 .linksBody {
   display: flex;
   align-items: center;
   gap: 20px;
-  width: 470px;
+  flex-wrap: nowrap;
+  width: 100%;
 }
 
 .navButton {
   flex-shrink: 0;
 }
 
+/* Figma right — 393×391, radius 40, fill panel/accent-dark */
 .rightBlock {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 30px;
+  flex: 0 0 393px;
   width: 393px;
-  height: 391px;
   border-radius: 40px;
   padding: 60px 40px;
-  background: rgba(4, 74, 135, 0.2);
+  background: var(--panel-accent-dark);
+  box-sizing: border-box;
 }
 
 .rightBlock h2,
@@ -93,8 +110,8 @@
 }
 
 .rightBlock p {
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
 }
 
 .contactButtons {
@@ -102,7 +119,8 @@
   align-items: center;
   justify-content: center;
   gap: 40px;
-  width: 313px;
+  width: 100%;
+  max-width: 313px;
   padding-block: 10px;
 }
 
@@ -143,7 +161,7 @@
   padding: 3px 8px;
   color: #fff;
   background: var(--font-color);
-  font: 400 16px / 20px var(--font-secondary);
+  font: 400 var(--font-sm) / 20px var(--font-secondary);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -187,32 +205,119 @@
   padding: 0;
   color: var(--font-color);
   background: transparent;
-  font: 400 22px / 38px var(--font-secondary);
+  font-family: var(--font-secondary);
+  font-size: var(--font-lg);
+  font-weight: 400;
+  line-height: var(--font-line-spacing);
   text-align: left;
   text-decoration: underline;
   cursor: pointer;
 }
 
-@media (max-width: 900px) {
+/* Figma home 920–1024 — padding 100 / 30, content gap 30 */
+@media (min-width: 920px) and (max-width: 1024px) {
   .inner {
-    padding: 80px 24px;
+    padding: 100px 30px;
   }
 
   .content {
-    height: auto;
-    flex-direction: column;
-    gap: 40px;
+    gap: 30px;
+    max-width: 860px;
+    align-items: flex-start;
   }
 
-  .leftBlock,
-  .rightBlock {
-    width: min(100%, 640px);
-    height: auto;
-    padding-inline: 28px;
+  .leftBlock {
+    flex: 0 1 480px;
+    width: 480px;
+    max-width: 480px;
+  }
+
+  .linksBlock {
+    padding-inline: 15px;
   }
 
   .linksBody {
+    gap: 10px;
+  }
+
+  .rightBlock {
+    flex: 0 0 350px;
+    width: 350px;
+    padding: 30px 40px;
+  }
+
+  .rightBlock h2 {
+    white-space: pre-line;
+  }
+}
+
+/* Figma home <920 — padding 50 / 30, stack; links pad 20; buttons single row */
+@media (max-width: 919px) {
+  .inner {
+    padding: 50px 30px;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 540px;
+    height: auto;
+  }
+
+  .leftBlock {
+    flex: none;
     width: 100%;
-    flex-wrap: wrap;
+    max-width: 540px;
+    align-items: center;
+    /* Figma left: pad 20 / 10 */
+    padding: 20px 10px;
+  }
+
+  .leftBlock h1 {
+    line-height: var(--font-h1);
+    width: min(510px, 100%);
+  }
+
+  .introCopy {
+    width: min(510px, 100%);
+  }
+
+  .linksBlock {
+    /* Figma links: 510 wide, pad-inline 20, left stroke */
+    width: min(510px, 100%);
+    padding-inline: 20px;
+    box-sizing: border-box;
+  }
+
+  .linksBody {
+    /* Figma links-body: 470 × 50, gap 20, horizontal — no wrap */
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 470px;
+    overflow: visible;
+  }
+
+  .rightBlock {
+    flex: none;
+    width: min(510px, 100%);
+    padding: 60px 40px;
+    gap: 10px;
+  }
+
+  .rightBlock h2,
+  .rightBlock p,
+  .blurbsButton {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactIcon,
+  .contactTooltip {
+    transition: none;
   }
 }

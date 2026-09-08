@@ -6,12 +6,15 @@ import { CaseStudyTileRow } from "../../components/CaseStudyTileRow";
 import { CsDragDrop } from "../../components/CsDragDrop";
 import { CsKeyboardNav } from "../../components/CsKeyboardNav";
 import { BlurbsFooter } from "../../components/BlurbsFooter";
+import { HomeHud } from "../../components/HomeHud";
 import { HomeModule, type HomeTarget } from "../../components/HomeModule";
 import { ParkCaseStudy } from "../../components/ParkCaseStudy";
+import { Projects } from "../../components/Projects";
 import { TeamCaseStudy } from "../../components/TeamCaseStudy";
 import { TlDr } from "../../components/TlDr";
 import { ToolsCaseStudy } from "../../components/ToolsCaseStudy";
 import { PROJECT_TILES, TEAMS_TOOLS_TILES } from "../../content/caseStudyTiles";
+import { resumeDownloads } from "../../content/resumeContent";
 import { TL_DR_LINKS } from "../../content/tlDrLinks";
 import {
   hashForOpenState,
@@ -202,6 +205,7 @@ export function MainPage() {
     undefined,
     getInitialCsAccordionState,
   );
+  const homeRef = useRef<HTMLDivElement>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
   const projectsPanelRef = useRef<HTMLDivElement>(null);
   const csPanelRef = useRef<HTMLDivElement>(null);
@@ -212,6 +216,7 @@ export function MainPage() {
   const teamsToolsPanelRef = useRef<HTMLDivElement>(null);
   /** Skip the next state→hash write (initial load or URL-driven apply). */
   const skipNextHashWriteRef = useRef(Boolean(readLocationHash()));
+  const [hudVisible, setHudVisible] = useState(false);
 
   const handleCsCollapseComplete = useCallback((id: CsPanelId) => {
     csDispatch({ type: "collapseComplete", id });
@@ -406,26 +411,52 @@ export function MainPage() {
 
   const scrollToTarget = useCallback(
     (target: HomeTarget) => {
-      const section = target === "projects" ? "projects" : "teams-tools";
       skipNextHashWriteRef.current = true;
-      writeLocationHash(section, "push");
       dispatch({ type: "closeAll" });
       setResumeOpen(false);
-      scrollSection(section);
+
+      // Projects → top of tl-dr (not the projects tile row)
+      if (target === "projects") {
+        scrollTlDrIntoView();
+        return;
+      }
+
+      writeLocationHash("teams-tools", "push");
+      scrollSection("teams-tools");
     },
-    [scrollSection],
+    [scrollSection, scrollTlDrIntoView],
   );
 
+  useEffect(() => {
+    const home = homeRef.current;
+    if (!home) return;
+
+    const updateHudVisibility = () => {
+      const rect = home.getBoundingClientRect();
+      const height = rect.height;
+      if (height <= 0) {
+        setHudVisible(false);
+        return;
+      }
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(window.innerHeight, rect.bottom);
+      const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+      const visibleRatio = visibleHeight / height;
+      // Show when home is >80% off-screen (≤20% visible); hide when >20% visible
+      setHudVisible(visibleRatio <= 0.2);
+    };
+
+    updateHudVisibility();
+    window.addEventListener("scroll", updateHudVisibility, { passive: true });
+    window.addEventListener("resize", updateHudVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateHudVisibility);
+      window.removeEventListener("resize", updateHudVisibility);
+    };
+  }, []);
+
   const openResume = useCallback(() => {
-    skipNextHashWriteRef.current = true;
-    dispatch({ type: "closeAll" });
-    setResumeOpen(true);
-    writeLocationHash("resume", "push");
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        if (resumeRef.current) scrollElementToTop(resumeRef.current);
-      });
-    });
+    window.open(resumeDownloads.pdf.href, "_blank", "noopener,noreferrer");
   }, []);
 
   const closeResume = useCallback(() => {
@@ -467,11 +498,14 @@ export function MainPage() {
 
   return (
     <div className={styles.page} data-figma-name="main-page">
-      <HomeModule
-        onNavigate={scrollToTarget}
-        onOpenResume={openResume}
-        onScrollToBlurbs={scrollBlurbsIntoView}
-      />
+      <HomeHud visible={hudVisible} onNavigate={scrollToTarget} onOpenResume={openResume} />
+      <div ref={homeRef}>
+        <HomeModule
+          onNavigate={scrollToTarget}
+          onOpenResume={openResume}
+          onScrollToBlurbs={scrollBlurbsIntoView}
+        />
+      </div>
       {resumeOpen && (
         <div ref={resumeRef} className={styles.section} data-section-anchor="resume">
           <Suspense fallback={null}>
@@ -504,16 +538,12 @@ export function MainPage() {
         <TlDr variant="wide-footer" />
       </div>
       <div className={styles.section} data-section-anchor="projects">
-        <CaseStudyTileRow ref={projectsRowRef} name="projects">
-          {PROJECT_TILES.map((config) => (
-            <CaseStudyTile
-              key={config.id}
-              config={config}
-              selected={isTileSelected(config.id, openId, collapsingId, pendingId)}
-              onClick={() => handleToggle(config.id)}
-            />
-          ))}
-        </CaseStudyTileRow>
+        <Projects
+          ref={projectsRowRef}
+          tiles={PROJECT_TILES}
+          isSelected={(id) => isTileSelected(id, openId, collapsingId, pendingId)}
+          onTileClick={handleToggle}
+        />
         {projectsPanelActive && (
           <div ref={projectsPanelRef} className={styles.expandedPanel}>
             {(openId === "a11y" || collapsingId === "a11y") && <A11yCaseStudy {...sharedCaseStudyProps("a11y")} />}

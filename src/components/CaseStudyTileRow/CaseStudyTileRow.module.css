@@ -7,8 +7,16 @@
   overflow: hidden;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 920px) and (max-width: 1024px) {
+  .row {
+    max-width: 1000px;
+  }
+}
+
+@media (max-width: 919px) {
   .row {
     flex-direction: column;
+    max-width: 100%;
+    overflow: visible;
   }
 }

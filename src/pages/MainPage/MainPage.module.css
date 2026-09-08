@@ -14,6 +14,8 @@
 }
 
 .tlDrSection {
+  /* Clear fixed HUD (30px) when scrolling to this section */
+  scroll-margin-top: 30px;
   background: var(--panel-base);
 }
 

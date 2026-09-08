@@ -25,8 +25,8 @@
   margin: 0;
   font-family: var(--font-secondary);
   font-weight: 700;
-  font-size: 16px;
-  line-height: 38px;
+  font-size: var(--font-sm);
+  line-height: var(--font-line-spacing);
   text-align: center;
 }
 
@@ -42,7 +42,7 @@
   }
 
   .text {
-    font-size: 18px;
+    font-size: var(--font-lg);
     line-height: 1.4;
   }
 }

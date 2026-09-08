@@ -28,6 +28,18 @@
   box-sizing: border-box;
 }
 
+@media (min-width: 920px) and (max-width: 1024px) {
+  .inner {
+    max-width: 1000px;
+  }
+}
+
+@media (max-width: 919px) {
+  .inner {
+    max-width: 100%;
+  }
+}
+
 .bodyGrid {
   display: grid;
   grid-template-rows: 0fr;

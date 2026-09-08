@@ -14,11 +14,12 @@
   overflow: hidden;
 }
 
+/* Figma project-tile lg-* — 425×640 master; main-page tiles-lg stretches height 680 */
 .tileProject {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  min-height: 750px;
+  min-height: 640px;
 }
 
 .tileProject .layerUp {
@@ -112,41 +113,55 @@
   gap: 0;
   align-items: center;
   justify-content: flex-start;
-  padding: 20px 30px;
+  /* Figma project-tile lg padding 30 */
+  padding: 30px;
   width: 100%;
   box-sizing: border-box;
 }
 
-.projectMain {
+.mainBlock {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: space-between;
   width: 100%;
-  padding-block: 20px;
   box-sizing: border-box;
 }
 
 .projectContent {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
   width: 100%;
   padding-block: 10px;
   box-sizing: border-box;
 }
 
-/* Figma static / hover — w-full, gap 24px, items-center (no inner px) */
+/* Figma static — gap 24px, px 20 */
 .projectStatic {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   width: 100%;
+  padding-inline: 20px;
   box-sizing: border-box;
 }
 
-.layerHover .tileProject .title {
+/* Figma hover — gap 30px */
+.projectHover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.layerHover .title {
   height: auto;
+  color: var(--font-color-alt);
 }
 
 .tileHorizontal .layerInner {
@@ -178,14 +193,15 @@
   max-width: 344px;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 40px;
+  font-size: var(--font-h1);
   line-height: 1.1;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.76px;
   text-align: center;
+  color: var(--font-color);
 }
 
 .tileProject .title {
-  height: calc(40px * 1.1 * 2);
+  height: calc(var(--font-h1) * 1.1 * 2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -195,10 +211,22 @@
 .tileHorizontal .title {
   max-width: none;
   text-align: left;
+  font-size: 40px;
+  letter-spacing: -0.8px;
 }
 
 .titleLine {
   display: block;
+}
+
+/* Figma project-tile img — lg 280×282 fixed; sm 200×202 in tiles-sm */
+.tileProject .hero {
+  position: relative;
+  width: 280px;
+  height: 282px;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .hero {
@@ -238,11 +266,20 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  width: 280px;
+  max-width: 100%;
 }
 
 .heroFlip {
   flex: none;
+  width: 100%;
   transform: rotate(180deg) scaleY(-1);
+}
+
+.tileProject .heroFlip .hero {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 280 / 282;
 }
 
 .heroRounded {
@@ -273,14 +310,15 @@
 
 .project {
   margin: 0;
-  width: 345px;
+  width: 100%;
   max-width: 100%;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: -0.11px;
+  line-height: var(--font-line-spacing);
+  letter-spacing: -0.09px;
   text-align: center;
+  color: var(--font-color);
   font-synthesis: none;
 }
 
@@ -293,14 +331,15 @@
 }
 
 .results {
-  width: 345px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 345px;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: -0.11px;
+  line-height: var(--font-line-spacing);
+  letter-spacing: -0.09px;
   text-align: left;
+  color: var(--font-color-alt);
   font-synthesis: none;
 }
 
@@ -324,6 +363,14 @@
   margin-top: 0.25em;
 }
 
+.readMoreWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 20px;
+}
+
 .readMore {
   position: relative;
   display: inline-flex;
@@ -331,7 +378,7 @@
   justify-content: center;
   flex-shrink: 0;
   width: 137px;
-  height: 43px;
+  height: 50px;
   border-radius: 5px;
   background: var(--panel-base);
   overflow: hidden;
@@ -370,7 +417,7 @@
   z-index: 1;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1;
   color: var(--panel-selected);
 }
@@ -396,7 +443,7 @@
   min-width: 0;
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
   letter-spacing: -0.11px;
   white-space: pre-wrap;
@@ -413,16 +460,80 @@
   }
 }
 
-@media (max-width: 900px) {
-  .tileProject,
-  .tileHorizontal {
-    min-height: auto;
+/* 920–1024: Figma projects tiles-sm (900×640) + project-tile sm sizing */
+@media (min-width: 920px) and (max-width: 1024px) {
+  .tileProject {
+    min-height: 640px;
   }
 
-  .hero {
-    width: min(335px, 100%);
+  .tileProject .layerInner {
+    padding: 10px 30px;
+  }
+
+  .tileProject .mainBlock {
+    padding-block: 10px;
+  }
+
+  .tileProject .projectStatic {
+    gap: 20px;
+  }
+
+  .tileProject .projectHover {
+    gap: 10px;
+  }
+
+  .tileProject .title {
+    max-width: 100%;
+  }
+
+  .tileProject .hero {
+    width: 200px;
+    height: 202px;
+  }
+
+  .tileProject .heroFlipWrap {
+    width: 200px;
+  }
+
+  .tileProject .heroFlip .hero {
+    aspect-ratio: 200 / 202;
+  }
+
+  .tileProject .project,
+  .tileProject .results {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* <920: stacked full-width tiles */
+@media (max-width: 919px) {
+  .tileProject,
+  .tileHorizontal {
+    flex: none;
+    width: 100%;
+    min-height: auto;
     height: auto;
-    aspect-ratio: 335 / 338;
+  }
+
+  .tileProject .layerInner {
+    padding: 30px;
+  }
+
+  .tileProject .hero {
+    width: min(280px, 100%);
+    height: auto;
+    aspect-ratio: 280 / 282;
+  }
+
+  .heroFlipWrap {
+    width: min(280px, 100%);
+  }
+
+  .project,
+  .results {
+    width: 100%;
+    max-width: 345px;
   }
 
   .horizontalBody {

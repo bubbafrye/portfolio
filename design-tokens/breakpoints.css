@@ -1,0 +1,15 @@
+/**
+ * Site layout breakpoints — match Figma variant titles.
+ *
+ *   <920        max-width: 919px
+ *   920–1024    920px–1024px (1024 uses mid layout)
+ *   >1024       min-width: 1025px
+ *
+ * Reference artboards: 600 / 1000 / 1280 (fill container within range).
+ */
+:root {
+  --bp-narrow-max: 919px;
+  --bp-mid-min: 920px;
+  --bp-mid-max: 1024px;
+  --bp-wide-min: 1025px;
+}

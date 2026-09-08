@@ -29,14 +29,14 @@
   min-height: 30px;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--font-h3);
   line-height: normal;
 }
 
 .body {
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   white-space: pre-wrap;
 }
 

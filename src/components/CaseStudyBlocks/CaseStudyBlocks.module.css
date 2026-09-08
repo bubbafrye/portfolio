@@ -60,7 +60,7 @@
   margin: 0;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--font-h3);
   line-height: normal;
   max-width: 600px;
 }
@@ -68,8 +68,8 @@
 .accentTextBlock p {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   white-space: pre-wrap;
 }
 
@@ -81,7 +81,7 @@
   margin: 0;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 32px;
+  font-size: var(--font-h2);
   line-height: normal;
 }
 
@@ -89,14 +89,15 @@
   margin: 0;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--font-h3);
   line-height: normal;
 }
 
 .body {
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  font-weight: 400;
+  line-height: var(--font-line-spacing);
 }
 
 .body p {
@@ -130,14 +131,14 @@
   margin: 0 0 15px;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 32px;
+  font-size: var(--font-h2);
 }
 
 .miniBody {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   white-space: pre-wrap;
 }
 
@@ -208,8 +209,8 @@
 .imageRowText p {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   white-space: pre-wrap;
 }
 
@@ -236,7 +237,7 @@
 
 .imageSlot figcaption {
   font-family: var(--font-secondary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   text-align: center;
   color: #000;
 }
@@ -255,8 +256,8 @@
   margin: 0;
   width: 100%;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   color: #085273;
   white-space: pre-wrap;
 }
@@ -273,8 +274,8 @@
 .imageGalleryIntro {
   padding-inline: 20px;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   color: #085273;
 }
 
@@ -312,7 +313,7 @@
 
 .gallerySlot figcaption {
   font-family: var(--font-secondary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   text-align: center;
   color: #000;
 }
@@ -371,7 +372,7 @@
 
 .keyboardGalleryRow figcaption {
   font-family: var(--font-secondary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   line-height: normal;
   text-align: center;
   color: #000;
@@ -417,7 +418,7 @@
 
 .pairedGalleryRow figcaption {
   font-family: var(--font-secondary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   line-height: normal;
   text-align: center;
   color: #000;
@@ -428,10 +429,10 @@
   margin: 0;
   padding: 0;
   list-style: disc;
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-weight: 400;
-  font-size: 26px;
-  line-height: normal;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
 }
 
 .resultList li {
@@ -457,8 +458,8 @@
   margin: 0;
   width: 100%;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   color: #000;
 }
 
@@ -505,7 +506,7 @@
 .accentDetailMain p {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: normal;
   white-space: pre-wrap;
 }
@@ -529,8 +530,8 @@
 .accentDetailTextBlock p {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   color: #085273;
   white-space: pre-wrap;
 }
@@ -553,7 +554,7 @@
 
 .accentDetailImage figcaption {
   font-family: var(--font-secondary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   line-height: normal;
   text-align: center;
   color: #000;
@@ -583,7 +584,7 @@
 .accentDetailPanel p {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: normal;
   white-space: pre-wrap;
 }
@@ -611,7 +612,7 @@
 
 .wideImage figcaption {
   font-family: var(--font-secondary);
-  font-size: 16px;
+  font-size: var(--font-sm);
   line-height: normal;
   text-align: center;
   color: #000;
@@ -722,8 +723,8 @@
   z-index: 1;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 22px;
-  line-height: 38px;
+  font-size: var(--font-lg);
+  line-height: var(--font-line-spacing);
   color: #fff;
   text-align: center;
 }
@@ -740,24 +741,20 @@
   margin: 0 0 8px;
   font-family: var(--font-primary);
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
 }
 
 .projectCard p {
   margin: 0;
   font-family: var(--font-secondary);
-  font-size: 22px;
+  font-size: var(--font-lg);
   line-height: 1.45;
   color: inherit;
 }
 
-@media (max-width: 900px) {
-  .miniGrid[data-columns="3"],
-  .miniGrid[data-columns="2"] {
-    grid-template-columns: 1fr;
-  }
-
+/* 920–1024 + <920: stack multi-column body sections */
+@media (max-width: 1024px) {
   .imageRowTop {
     flex-direction: column;
   }
@@ -782,15 +779,88 @@
     max-height: 450px;
   }
 
-  .imageStripRow {
-    overflow-x: auto;
-    justify-content: flex-start;
-    gap: 19px;
+  .keyboardGalleryRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .keyboardGalleryRow .keyboardSlotFixed,
+  .keyboardGalleryRow .keyboardSlotFlex {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .keyboardGalleryRow .keyboardSlotFixed img,
+  .keyboardGalleryRow .keyboardSlotFixed video,
+  .keyboardGalleryRow .keyboardSlotFlex img,
+  .keyboardGalleryRow .keyboardSlotFlex video {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .keyboardGalleryRow figcaption {
+    text-align: left;
   }
 
   .pairedGalleryRow {
-    overflow-x: auto;
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: visible;
+  }
+
+  .pairedGalleryRow .pairedSlot {
+    flex: none;
+    width: 100%;
+  }
+
+  .pairedGalleryRow .pairedSlot img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .dualImages {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .imageGalleryGrid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gallerySlot {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .gallerySlot img {
+    height: auto;
+    max-height: none;
+  }
+
+  .imageStripRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 19px;
+    overflow: visible;
+  }
+
+  .stripSlot {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .stripSlot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .projectCards {
@@ -800,6 +870,21 @@
   .projectCard {
     flex: 1 1 100%;
     width: 100%;
+  }
+}
+
+/* 920–1024: a11y inset-result stacks in Figma; approach insets stay 3-col */
+@media (min-width: 920px) and (max-width: 1024px) {
+  .miniGrid[data-figma-name="inset-result"][data-columns="3"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* <920: insets / mini grids stack */
+@media (max-width: 919px) {
+  .miniGrid[data-columns="3"],
+  .miniGrid[data-columns="2"] {
+    grid-template-columns: 1fr;
   }
 }
 
