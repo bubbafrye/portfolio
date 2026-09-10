@@ -2,10 +2,14 @@
   width: 100%;
   color: var(--font-color);
   background: var(--panel-base);
-  font-family: var(--font-secondary);
+  font-family: var(--font-primary);
 }
 
-/* Figma home on main-page stretches full width; internal content stays 960 */
+/*
+  Figma home binds body/CTA copy to font/med at 22px (line 38).
+  Local --font-med is still 16px from the last token export; --font-h4 is 22px.
+*/
+/* Figma >1024 — frame 1024×560, pad 100 / 110 */
 .inner {
   display: flex;
   flex-direction: column;
@@ -16,23 +20,23 @@
   box-sizing: border-box;
 }
 
-/* Figma content — 960×391, gap 50 */
+/* Figma content — 960 wide, gap 50, items-start (tops align) */
 .content {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 50px;
   width: 100%;
   max-width: 960px;
 }
 
-/* Figma left — 510 wide */
+/* Figma left — 510×336, gap 26, py 20 (do not stretch to card height) */
 .leftBlock {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 26px;
-  flex: 0 0 510px;
+  flex: 0 0 auto;
   width: 510px;
   max-width: 510px;
   min-width: 0;
@@ -54,28 +58,43 @@
 
 .introCopy {
   width: 100%;
-  font-size: var(--font-lg);
-  line-height: var(--font-line-spacing);
+  font-family: var(--font-primary);
+  font-size: var(--font-h4);
+  font-weight: 400;
+  line-height: 38px;
 }
 
 .introCopy p,
-.linksBlock p,
 .rightBlock p {
   margin: 0;
 }
 
-/* Figma links — left stroke panel/accent-dark 3px, pad 20 inline */
+/* Trailing empty line in Figma intro text (38px) — keeps CTA y=266 */
+.introSpacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Figma links — accent bar at x=0, body at x=20 (padding only, bar via pseudo) */
 .linksBlock {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
   width: 100%;
   padding-inline: 20px;
-  border-left: 3px solid var(--panel-accent-dark);
   box-sizing: border-box;
-  font-size: var(--font-lg);
-  line-height: var(--font-line-spacing);
+}
+
+.linksBlock::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--panel-accent-dark);
+  content: "";
 }
 
 .linksBody {
@@ -84,13 +103,16 @@
   gap: 20px;
   flex-wrap: nowrap;
   width: 100%;
+  max-width: 470px;
 }
 
-.navButton {
+.ctaButton {
   flex-shrink: 0;
+  --see-more-label-size: var(--font-h4);
+  --see-more-label-line-height: 38px;
 }
 
-/* Figma right — 393×391, radius 40, fill panel/accent-dark */
+/* Figma right — 393×325, radius 40, pad 60 / 40, gap 30 */
 .rightBlock {
   display: flex;
   flex-direction: column;
@@ -98,6 +120,7 @@
   gap: 30px;
   flex: 0 0 393px;
   width: 393px;
+  height: 325px;
   border-radius: 40px;
   padding: 60px 40px;
   background: var(--panel-accent-dark);
@@ -109,9 +132,20 @@
   width: 100%;
 }
 
+.reachBreak {
+  display: none;
+}
+
+.rightBlock h2 {
+  /* Figma right heading uses 38px line on desktop */
+  line-height: 38px;
+}
+
 .rightBlock p {
-  font-size: var(--font-lg);
-  line-height: var(--font-line-spacing);
+  font-family: var(--font-primary);
+  font-size: var(--font-h4);
+  font-weight: 400;
+  line-height: 38px;
 }
 
 .contactButtons {
@@ -199,22 +233,7 @@
   transform: translate(-50%, 0);
 }
 
-.blurbsButton {
-  width: 100%;
-  border: none;
-  padding: 0;
-  color: var(--font-color);
-  background: transparent;
-  font-family: var(--font-secondary);
-  font-size: var(--font-lg);
-  font-weight: 400;
-  line-height: var(--font-line-spacing);
-  text-align: left;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Figma home 920–1024 — padding 100 / 30, content gap 30 */
+/* Figma home 920–1024 — 920×560, pad 100 / 30, content 860 gap 30 */
 @media (min-width: 920px) and (max-width: 1024px) {
   .inner {
     padding: 100px 30px;
@@ -223,13 +242,13 @@
   .content {
     gap: 30px;
     max-width: 860px;
-    align-items: flex-start;
   }
 
   .leftBlock {
-    flex: 0 1 480px;
-    width: 480px;
-    max-width: 480px;
+    flex: 1 0 0;
+    width: auto;
+    max-width: none;
+    min-width: 0;
   }
 
   .linksBlock {
@@ -240,35 +259,40 @@
     gap: 10px;
   }
 
+  /* Figma right — 350×360, pad 30 / 40 */
   .rightBlock {
     flex: 0 0 350px;
     width: 350px;
+    height: 360px;
     padding: 30px 40px;
   }
 
-  .rightBlock h2 {
-    white-space: pre-line;
+  .reachBreak {
+    display: inline;
   }
 }
 
-/* Figma home <920 — padding 50 / 30, stack; links pad 20; buttons single row */
+/* Figma home <920 — 600×690, pad 50 / 30, stack gap 15 */
 @media (max-width: 919px) {
   .inner {
     padding: 50px 30px;
+    align-items: flex-start;
+    justify-content: center;
   }
 
   .content {
     flex-direction: column;
     align-items: center;
-    gap: 15px;
-    max-width: 540px;
-    height: auto;
+    gap: var(--spacing-med);
+    max-width: none;
+    width: 100%;
   }
 
   .leftBlock {
     flex: none;
+    align-self: auto;
     width: 100%;
-    max-width: 540px;
+    max-width: none;
     align-items: center;
     /* Figma left: pad 20 / 10 */
     padding: 20px 10px;
@@ -284,34 +308,28 @@
   }
 
   .linksBlock {
-    /* Figma links: 510 wide, pad-inline 20, left stroke */
     width: min(510px, 100%);
     padding-inline: 20px;
     box-sizing: border-box;
   }
 
   .linksBody {
-    /* Figma links-body: 470 × 50, gap 20, horizontal — no wrap */
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
     gap: 20px;
-    width: 100%;
     max-width: 470px;
-    overflow: visible;
   }
 
+  /* Figma right — 510 wide, pad 60 / 70, gap 10, items-start */
   .rightBlock {
     flex: none;
     width: min(510px, 100%);
-    padding: 60px 40px;
-    gap: 10px;
+    height: auto;
+    padding: 60px 70px;
+    gap: var(--font-xsm);
+    align-items: flex-start;
   }
 
-  .rightBlock h2,
-  .rightBlock p,
-  .blurbsButton {
-    text-align: center;
+  .rightBlock h2 {
+    line-height: 38px;
   }
 }
 

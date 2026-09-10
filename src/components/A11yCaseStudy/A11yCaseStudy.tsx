@@ -86,6 +86,7 @@ export function A11yCaseStudy({
           }
           imageAlt={c.contrast.imageAlt}
           caption={c.contrast.caption}
+          imageSrc={c.contrast.image}
           layout="contrast"
           figmaName="contrast"
         />,

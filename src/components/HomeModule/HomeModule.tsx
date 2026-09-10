@@ -1,12 +1,12 @@
+import { useEffect, useState } from "react";
 import { SeeMoreBtn } from "../SeeMoreBtn";
 import styles from "./HomeModule.module.css";
 
-export type HomeTarget = "projects" | "teams" | "tools";
+export type HomeTarget = "projects";
 
 type HomeModuleProps = {
   onNavigate: (target: HomeTarget) => void;
   onOpenResume: () => void;
-  onScrollToBlurbs: () => void;
 };
 
 const HOME_ASSETS = {
@@ -52,30 +52,8 @@ const contactItems = [
   },
 ] as const;
 
-const navItems: Array<{ label: string; target: HomeTarget }> = [
-  { label: "Projects", target: "projects" },
-  { label: "Teams", target: "teams" },
-  { label: "Tools", target: "tools" },
-];
-
-function NavButton({
-  label,
-  target,
-  onNavigate,
-}: {
-  label: string;
-  target: HomeTarget;
-  onNavigate: (target: HomeTarget) => void;
-}) {
-  return (
-    <SeeMoreBtn
-      direction="point-down"
-      label={label}
-      onClick={() => onNavigate(target)}
-      className={styles.navButton}
-    />
-  );
-}
+const CTA_LABEL_WIDE = "Here are some things I've built";
+const CTA_LABEL_NARROW = "Here are some things I've built...";
 
 function ContactButtons({ onOpenResume }: { onOpenResume: () => void }) {
   return (
@@ -125,7 +103,17 @@ function ContactButtons({ onOpenResume }: { onOpenResume: () => void }) {
   );
 }
 
-export function HomeModule({ onNavigate, onOpenResume, onScrollToBlurbs }: HomeModuleProps) {
+export function HomeModule({ onNavigate, onOpenResume }: HomeModuleProps) {
+  const [narrowCta, setNarrowCta] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 919px)");
+    const update = () => setNarrowCta(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   return (
     <section className={styles.root} data-figma-name="home-full">
       <div className={styles.inner}>
@@ -139,24 +127,30 @@ export function HomeModule({ onNavigate, onOpenResume, onScrollToBlurbs }: HomeM
             <div className={styles.introCopy}>
               <p>I like building things.</p>
               <p>I really like helping teams build even bigger things.</p>
+              {/* Figma intro text node is 114px: two lines + trailing empty 38px line */}
+              <p className={styles.introSpacer} aria-hidden>
+                &nbsp;
+              </p>
             </div>
             <div className={styles.linksBlock} data-figma-name="links">
-              <p>If you’re curious, here are some things I’ve built...</p>
               <div className={styles.linksBody}>
-                {navItems.map((item) => (
-                  <NavButton key={item.target} label={item.label} target={item.target} onNavigate={onNavigate} />
-                ))}
+                <SeeMoreBtn
+                  direction="point-down"
+                  label={narrowCta ? CTA_LABEL_NARROW : CTA_LABEL_WIDE}
+                  onClick={() => onNavigate("projects")}
+                  className={styles.ctaButton}
+                />
               </div>
             </div>
           </div>
 
           <aside className={styles.rightBlock} data-figma-name="right">
-            <h2>Reach out. Say hi.</h2>
+            <h2>
+              Reach out. <br className={styles.reachBreak} />
+              Say hi.
+            </h2>
             <p>Let’s build something together.</p>
             <ContactButtons onOpenResume={onOpenResume} />
-            <button className={styles.blurbsButton} type="button" onClick={onScrollToBlurbs}>
-              Look what these folks say...
-            </button>
           </aside>
         </div>
       </div>

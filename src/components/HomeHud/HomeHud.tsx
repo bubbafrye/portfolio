@@ -1,5 +1,3 @@
-import type { HomeTarget } from "../HomeModule";
-import { HudBtn } from "../HudBtn";
 import styles from "./HomeHud.module.css";
 
 const HOME_ASSETS = {
@@ -8,12 +6,6 @@ const HOME_ASSETS = {
   resume: `${import.meta.env.BASE_URL}assets/home/resume.svg`,
   linkedin: `${import.meta.env.BASE_URL}assets/home/linkedin.svg`,
 } as const;
-
-const navItems: Array<{ label: string; target: HomeTarget }> = [
-  { label: "Projects", target: "projects" },
-  { label: "Teams", target: "teams" },
-  { label: "Tools", target: "tools" },
-];
 
 const contactItems = [
   {
@@ -45,12 +37,11 @@ const contactItems = [
 
 type HomeHudProps = {
   visible: boolean;
-  onNavigate: (target: HomeTarget) => void;
   onOpenResume: () => void;
 };
 
-/** Figma home HUD — Property 1=HUD->1024 | HUD-920-1024 | HUD-<920 */
-export function HomeHud({ visible, onNavigate, onOpenResume }: HomeHudProps) {
+/** Figma home HUD — Property 1=HUD->1024 | HUD-920-1024 | HUD-<920 (name + deets only) */
+export function HomeHud({ visible, onOpenResume }: HomeHudProps) {
   return (
     <header
       className={visible ? `${styles.root} ${styles.visible}` : styles.root}
@@ -61,14 +52,6 @@ export function HomeHud({ visible, onNavigate, onOpenResume }: HomeHudProps) {
       <div className={styles.inner} data-figma-name="HUD">
         <div className={styles.name} data-figma-name="name">
           <p>Jason Hurst Frye</p>
-        </div>
-
-        <div className={styles.links} data-figma-name="links">
-          <nav className={styles.btns} data-figma-name="btns" aria-label="Site sections">
-            {navItems.map((item) => (
-              <HudBtn key={item.target} label={item.label} onClick={() => onNavigate(item.target)} />
-            ))}
-          </nav>
         </div>
 
         <div className={styles.deets} data-figma-name="deets">

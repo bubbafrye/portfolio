@@ -44,18 +44,6 @@
   white-space: nowrap;
 }
 
-.links {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.btns {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .deets {
   display: flex;
   flex: 1 1 0;
@@ -91,7 +79,7 @@
   object-fit: contain;
 }
 
-/* Figma HUD-920-1024 — pad 30; name 150; btns 80; contacts gap 40 */
+/* Figma HUD-920-1024 — pad 30; name 150; contacts gap 40 */
 @media (min-width: 920px) and (max-width: 1024px) {
   .root {
     padding: 0 30px;

@@ -40,6 +40,7 @@ export const a11yCaseStudy = {
   ],
   contrast: {
     heading: "Color Contrast",
+    image: `${base}assets/a11y/color-contrast.png`,
     imageAlt: "An image of part of the color audit for the DBL catalog",
     caption: "An image of part of the color audit for the DBL catalog",
   },

@@ -240,10 +240,6 @@ export function MainPage() {
     if (tlDrRef.current) scrollElementToTop(tlDrRef.current);
   }, []);
 
-  const scrollBlurbsIntoView = useCallback(() => {
-    if (blurbsRef.current) scrollElementToTop(blurbsRef.current);
-  }, []);
-
   const handleCollapseComplete = useCallback((id: CaseStudyId) => {
     dispatch({ type: "collapseComplete", id });
   }, []);
@@ -410,21 +406,14 @@ export function MainPage() {
   }, [collapsingId, csCollapsingId, csOpenId, openId, resumeOpen]);
 
   const scrollToTarget = useCallback(
-    (target: HomeTarget) => {
+    (_target: HomeTarget) => {
       skipNextHashWriteRef.current = true;
       dispatch({ type: "closeAll" });
       setResumeOpen(false);
-
       // Projects → top of tl-dr (not the projects tile row)
-      if (target === "projects") {
-        scrollTlDrIntoView();
-        return;
-      }
-
-      writeLocationHash("teams-tools", "push");
-      scrollSection("teams-tools");
+      scrollTlDrIntoView();
     },
-    [scrollSection, scrollTlDrIntoView],
+    [scrollTlDrIntoView],
   );
 
   useEffect(() => {
@@ -498,12 +487,11 @@ export function MainPage() {
 
   return (
     <div className={styles.page} data-figma-name="main-page">
-      <HomeHud visible={hudVisible} onNavigate={scrollToTarget} onOpenResume={openResume} />
+      <HomeHud visible={hudVisible} onOpenResume={openResume} />
       <div ref={homeRef}>
         <HomeModule
           onNavigate={scrollToTarget}
           onOpenResume={openResume}
-          onScrollToBlurbs={scrollBlurbsIntoView}
         />
       </div>
       {resumeOpen && (

@@ -78,6 +78,12 @@
       "notes": "Export raw ARIA code screenshot from screen-reader instance subtree, not the full row frame"
     },
     {
+      "path": "public/assets/a11y/color-contrast.png",
+      "nodeId": "1367:1041",
+      "exportScope": "raw-image",
+      "notes": "User Highlight / color audit graphic from contrast instance swap-me image"
+    },
+    {
       "path": "public/assets/sections/team.png",
       "nodeId": "1402:2544",
       "exportScope": "illustration-only"
