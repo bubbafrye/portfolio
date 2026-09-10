@@ -52,7 +52,7 @@ const contactItems = [
   },
 ] as const;
 
-const CTA_LABEL_WIDE = "Here's some  things I've built";
+const CTA_LABEL_WIDE = "Here's some things I've built";
 const CTA_LABEL_NARROW = "Here's some things I've built";
 
 function ContactButtons({ onOpenResume }: { onOpenResume: () => void }) {
