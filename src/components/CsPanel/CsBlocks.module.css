@@ -147,14 +147,14 @@
 
 .solutionRow {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  align-items: stretch;
+  gap: 10px;
+  align-items: flex-start;
   width: 100%;
 }
 
 .solutionText {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-secondary);
   font-size: var(--font-lg);
   line-height: var(--font-line-spacing);
@@ -166,10 +166,10 @@
 }
 
 .solutionImage {
-  width: 100%;
+  flex-shrink: 0;
+  width: 480px;
+  max-width: 45%;
   margin: 0;
-  border-radius: var(--panel-radius);
-  overflow: hidden;
 }
 
 .solutionImage img {
