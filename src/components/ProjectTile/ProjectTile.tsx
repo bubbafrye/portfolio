@@ -56,7 +56,13 @@ export function ProjectTile({ config, selected = false, onClick }: ProjectTilePr
         <div className={styles.mainBlock} data-figma-name="main-block">
           <div className={styles.content} data-figma-name="Content">
             <div className={styles.hover} data-figma-name="hover">
-              <h2 className={styles.titleHover}>{titleText}</h2>
+              <h2 className={styles.titleHover}>
+                {config.title.map((line) => (
+                  <span key={line} className={styles.titleLine}>
+                    {line}
+                  </span>
+                ))}
+              </h2>
               <div className={styles.results}>
                 <p className={styles.resultsLead}>
                   <span className={styles.label}>Result:</span>
