@@ -9,7 +9,7 @@ export const csDragDropCaseStudy = {
     title: "Overview",
     meta: [
       { label: "Role", value: "Design Lead" },
-      { label: "Timeline", value: "9 months" },
+      { label: "Timeline", value: "3 months" },
       {
         label: "Goal",
         value:
