@@ -58,7 +58,7 @@
   margin: 0;
   width: min(960px, 100%);
   font-family: var(--font-primary);
-  font-size: var(--font-med);
+  font-size: var(--font-h4);
   font-weight: 400;
   line-height: var(--font-line-spacing);
   color: var(--font-color);
