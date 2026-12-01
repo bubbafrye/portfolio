@@ -227,16 +227,6 @@ export function MainPage() {
     csDispatch({ type: "toggle", id });
   }, []);
 
-  const scrollCsPanelIntoView = useCallback(() => {
-    const panel = csPanelRef.current ?? tlDrRef.current;
-    if (!panel) return;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        scrollElementToOffset(panel, PANEL_SCROLL_TOP_OFFSET_PX);
-      });
-    });
-  }, []);
-
   const scrollTlDrIntoView = useCallback(() => {
     if (tlDrRef.current) scrollElementToTop(tlDrRef.current);
   }, []);
@@ -351,8 +341,9 @@ export function MainPage() {
 
   useEffect(() => {
     if (!csOpenId || csCollapsingId === csOpenId || csDeferExpandId === csOpenId) return;
-    scrollCsPanelIntoView();
-  }, [csCollapsingId, csDeferExpandId, csOpenId, scrollCsPanelIntoView]);
+    // Match home CTA ("Here's some things I've built") — pin tl-dr section top.
+    scrollTlDrIntoView();
+  }, [csCollapsingId, csDeferExpandId, csOpenId, scrollTlDrIntoView]);
 
   useEffect(() => {
     if (!csDeferExpandId) return;
