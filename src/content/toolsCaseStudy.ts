@@ -17,7 +17,8 @@ export const toolsCaseStudy = {
       {
         title: "State submission tools",
         body: "States have different standards requirements.  This tool uses .csv to import audit feedback, allows us to reply with text and imagery, and export .pdf for state review.",
-        hoverLabel: "Read more..",
+        hoverLabel: "See case study",
+        href: "#cs-state-submissions",
         image: `${base}assets/tools/state-submission.png`,
         imageAlt: "Screenshots of a state submission audit feedback tool interface.",
       },

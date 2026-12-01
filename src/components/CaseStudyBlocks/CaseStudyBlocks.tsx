@@ -562,13 +562,13 @@ function ProjectSmallCard({ project }: { project: ProjectCard }) {
   );
 
   if (project.href) {
+    const isExternal = /^https?:\/\//i.test(project.href);
     return (
       <a
         href={project.href}
         className={styles.projectCard}
         data-figma-name="project-small"
-        target="_blank"
-        rel="noreferrer"
+        {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}
       >
         {content}
       </a>
