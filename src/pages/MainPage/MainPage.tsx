@@ -5,6 +5,7 @@ import { CaseStudyTile } from "../../components/CaseStudyTile";
 import { CaseStudyTileRow } from "../../components/CaseStudyTileRow";
 import { CsDragDrop } from "../../components/CsDragDrop";
 import { CsKeyboardNav } from "../../components/CsKeyboardNav";
+import { CsStateSubmission } from "../../components/CsStateSubmission";
 import { BlurbsFooter } from "../../components/BlurbsFooter";
 import { HomeHud } from "../../components/HomeHud";
 import { HomeModule, type HomeTarget } from "../../components/HomeModule";
@@ -520,6 +521,9 @@ export function MainPage() {
             )}
             {csPanelRendered("cs-keyboard-nav") && (
               <CsKeyboardNav {...sharedCsPanelProps("cs-keyboard-nav")} />
+            )}
+            {csPanelRendered("cs-state-submissions") && (
+              <CsStateSubmission {...sharedCsPanelProps("cs-state-submissions")} />
             )}
           </div>
         )}

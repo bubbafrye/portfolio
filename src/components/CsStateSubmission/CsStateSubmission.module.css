@@ -1,0 +1,55 @@
+/* Research wireframe — Figma 3392:2898 is flex-1 + 461/391; avoid shared 800/600 cover crop. */
+.researchMedia {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.researchMedia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.researchCaption {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-secondary);
+  font-size: var(--font-sm);
+  line-height: var(--font-line-spacing);
+  text-align: center;
+  color: var(--font-color);
+}
+
+/* Tall solution PDF — keep full image visible (not shared .solutionMedia video crop). */
+.solutionFigure {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.solutionFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.solutionFigure figcaption {
+  margin: 0;
+  width: min(584px, 100%);
+  font-family: var(--font-secondary);
+  font-size: var(--font-sm);
+  line-height: var(--font-line-spacing);
+  text-align: center;
+  color: var(--font-color);
+}

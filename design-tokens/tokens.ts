@@ -24,6 +24,7 @@ export function themeForCaseStudyId(id: string): FigmaMode {
 export function themeForCsPanelId(id: string): FigmaMode {
   if (id === "cs-drag-drop") return "cs--2";
   if (id === "cs-keyboard-nav") return "cs--3";
+  if (id === "cs-state-submissions") return "cs--3";
   return "root";
 }
 
