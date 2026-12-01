@@ -19,10 +19,10 @@ export const csKeyboardNavCaseStudy = {
   challenge: {
     heading: "The Challenge",
     problemStatement:
-      "How do we make hundreds of interactive lesson experiences built using nested content areas and highly manipulative interfaces easily navigable with only a keyboard?",
+      "How do we make hundreds of interactive lesson experiences, layered with nested, highly interactive content easily navigable with only a keyboard?",
     goals: [
-      "Users are able to access all content via keyboard easily, using predictable patterns.",
-      "Existing content should remain unchanged without evidence that current patterns are not effective.",
+      "Users are able to access all content via keyboard with fluid and predictable patterns.",
+      "Existing content should remain unchanged, with new interaction models available on top.",
     ],
     constraints: [
       "With new legislation pushing WCAG standards compliance to the forefront, we needed a viable solution immediately that could be applied at scale.",
@@ -31,12 +31,13 @@ export const csKeyboardNavCaseStudy = {
   research: {
     heading: "Research & Key Findings",
     methodology: [
-      "I reviewed WCAG guidelines to find out what the core requirements must be.",
-      "I engaged with the A11y community looking for references on what were considered highly accessible sites, then did heuristics on three of the more well-received recommendations.",
+      "I reviewed WCAG guidelines to understand and broadcast core requirements.",
+      "I engaged with the A11y community to understand what was considered highly accessible sites, then did heuristics on three of them.",
+      "I reviewed prior interviews with platform users, collecting pain points using the platform.",
     ],
     findings: [
       ">30% of K-2 users experienced friction when the dominant interaction model was drag-drop. This percentage rose to >60% when screening out touch and mouse-enabled users.",
-      "This informed the hypothesis that motor-skill strain or multi-touch errors while attempting to hold down a trackpad button while dragging an element was likely the key issue.",
+      "This informed the hypothesis that motor-skill strain and multi-touch errors while attempting sustained trackpad pressure was likely a key issue.",
     ],
     image: {
       src: `${base}assets/cs-keyboard-nav/heuristic.png`,
@@ -48,23 +49,21 @@ export const csKeyboardNavCaseStudy = {
     audience:
       "Users using keyboard (or mapped peripheral) as near-exclusive input medium. While not limited to sight-impared users or those using screen readers, they do make up a significant portion of the demographic.",
     problem:
-      "Keyboard-only navigation must be fluid enough to access and move nested content from one region to another, without requiring an unreasonable number of stops and keypresses.",
+      "Keyboard-only navigation must be fluid enough to access and move nested content from one region to another, without requiring an unreasonable number of steps.",
   },
   process: {
     heading: "Design Process",
     ideation:
-      "After evaluating external content done well and our internal content structure, I identified two of our larger problem areas to address: the sheer number of touchpoints to navigate (several dozen in most cases) and interactions that relied on drag-drop to move an asset from one nested structure to another.",
-    explorationIntro:
-      "In trying to solve for one issue, I often found myself solving for the other - so many assets lived in groups, and those groups had to talk.",
+      "After evaluating our internal content and comparing it to external surfaces that scored well, I identified two problem areas to address: the sheer number of touchpoints to navigate (several dozen in most cases) and interactions that relied on drag-drop to move an asset from one nested structure to another.",
     explorationBullets: [
-      "I put together a variety of rapid prototypes dealing with this compartmentalization of information and shared them throughout the organization seeking feedback.",
-      "These rapid tests showed promise with a navigation scheme built upon primary and secondary movement - tab across groups, and then move within a group. I built a new prototype modeling this action and sent it to a third party A11y parter we were working with for review and received their validation.",
-      "After further refinement, I then presented that prototype to a panel of sight-impaired users and gave them a series of tasks to complete, which they did fluidly.",
+      "I put together a variety of rapid prototypes exploring information packing and shared them throughout the organization seeking feedback.",
+      "These rapid tests showed promise with a navigation scheme built upon primary and secondary movement - tab across groups, and then move within a group. I built a new prototype modeling this action and sent it to a third party A11y partner we were working with for review and received their validation.",
+      "After further refinement, I then presented that prototype to a panel of sight-impaired users and gave them a series of tasks to complete. The results were overwhelmingly positive.",
     ],
     prototype: {
       type: "video" as const,
       src: `${base}assets/video/keyboard-nav-prototype.mp4`,
-      caption: "Recording of a prototype built in Animate for testing alternate drag behaviors.",
+      caption: "Rapid prototype shared with users to explore a nested menu system.",
     },
     collaboration:
       "Throughout this process I worked closely with my Product team, Engineering, and third-party auditors to ensure clean and clear objectives were met.",
@@ -87,7 +86,7 @@ export const csKeyboardNavCaseStudy = {
   },
   learnings: {
     heading: "Learnings",
-    body: "As any designer will tell you, accessible design benefits all.  That was absolutely true in this case, as more users were able to access our content than before, and existing users found it more intuitive and easier to accomplish tasks once these updates were added.",
+    body: "As any designer will tell you, accessible design benefits all.  Seemingly simple tasks like moving through the visual hierarchy of a screen can be incredibly complex and cumbersome when you change a variable like the input model.  It wasn't until I broke down the tasks on our platform to a granular level that I started to think of all the individual steps it took to complete even a mundane job.",
   },
 } as const;
 

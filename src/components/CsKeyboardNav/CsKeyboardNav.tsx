@@ -109,9 +109,6 @@ export function CsKeyboardNav({
             <li>{c.process.ideation}</li>
           </ul>
           <p className={blockStyles.subheading}>Exploration:</p>
-          <ul>
-            <li>{c.process.explorationIntro}</li>
-          </ul>
           <div className={blockStyles.processSplit}>
             <div className={blockStyles.processSplitCopy}>
               <ul>
