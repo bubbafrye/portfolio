@@ -10,9 +10,9 @@ const blurbs = [
     role: "Director, Curriculum & Instruction",
   },
   {
-    quote: "He’s all right.  Taught me everything I needed to know about grilled cheese.  Definately recommend.",
-    name: "Elliott Hurst Frye",
-    role: "Son",
+    quote: "His calm presence and technical knowledge of how design connects to engineering, tools, systems, and process made him a strong manager.  Even when he had the answer, he would ask questions that helped me dig deeper instead of just handing me a solution.",
+    name: "Liz Landers",
+    role: "Product Designer",
   },
   {
     quote: "Jason is able to turn customer insights into a better user experience. Beyond his design skills, Jason is a strong thought partner, a great collaborator, and someone who consistently goes above and beyond to make the product better. I would recommend him without hesitation.",
