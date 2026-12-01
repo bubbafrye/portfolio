@@ -7,6 +7,13 @@
   overflow: hidden;
 }
 
+/* Wider than the Figma teams-tools frame: full-bleed halves */
+@media (min-width: 1281px) {
+  .row {
+    max-width: none;
+  }
+}
+
 @media (min-width: 920px) and (max-width: 1024px) {
   .row {
     max-width: 1000px;

@@ -178,6 +178,21 @@
   padding-block: 40px 20px;
 }
 
+/* Figma tile-up / tile-hover are 640px; keep that content width centered as the half expands */
+@media (min-width: 1281px) {
+  .tileHorizontal .layerUp,
+  .tileHorizontal .layerHover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tileHorizontal .layerInner {
+    width: 100%;
+    max-width: 640px;
+  }
+}
+
 .horizontalMain {
   display: flex;
   flex-direction: column;
