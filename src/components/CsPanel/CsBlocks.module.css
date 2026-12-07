@@ -1,6 +1,7 @@
 .section {
   width: 100%;
   padding: var(--spacing-lg) 0;
+  border: 1px solid var(--panel-stroke);
   border-radius: var(--panel-radius);
   background: var(--panel-accent-light);
   box-sizing: border-box;
