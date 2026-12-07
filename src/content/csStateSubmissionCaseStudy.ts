@@ -64,7 +64,7 @@ export const csStateSubmissionCaseStudy = {
     ],
     prototype: {
       src: `${base}assets/cs-state-submissions/process-sample.png`,
-      caption: "Sample screen showing initial submission and response.",
+      caption: "Annotated screen shot of app in use.",
     },
   },
   solution: {

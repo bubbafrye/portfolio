@@ -118,7 +118,7 @@ export function CsStateSubmission({
                 ))}
               </ul>
             </div>
-            <figure className={blockStyles.processSplitMedia}>
+            <figure className={styles.processMedia}>
               <img src={c.process.prototype.src} alt="" />
               <figcaption>{c.process.prototype.caption}</figcaption>
             </figure>
