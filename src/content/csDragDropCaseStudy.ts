@@ -62,7 +62,7 @@ export const csDragDropCaseStudy = {
     heading: "Design Process",
     ideation: [
       "I continued my research, evaluating the drag-drop paradigm on the platform. It was used widely, and in many cases resulted in auto-completion of a task. This was a pattern that needed to be addressed at scale with minimal refactoring.",
-      "I started considering other interaction models like click-select for source and destination, but ruled out ones that inserted an additional, less intuitive steps for users that were comfortable with drag-drop.",
+      "I started considering other interaction models like click-select for source and destination, but ruled out ones that inserted an additional, less intuitive step for users that were comfortable with drag-drop.",
       "I continued exploring more hybrid solutions that would retain the fluidity of drag-drop, but offered an alternate path for those that needed it.",
     ],
     explorationIntro:
