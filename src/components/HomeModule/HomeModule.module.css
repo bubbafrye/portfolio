@@ -230,6 +230,7 @@
 .contactLink:hover .contactTooltip,
 .contactLink:focus-visible .contactTooltip {
   opacity: 1;
+  pointer-events: auto;
   transform: translate(-50%, 0);
 }
 

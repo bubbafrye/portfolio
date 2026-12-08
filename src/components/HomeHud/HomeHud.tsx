@@ -12,24 +12,28 @@ const contactItems = [
     id: "phone",
     href: "tel:+12066012882",
     label: "Call Jason Hurst Frye",
+    tooltip: "(206) 601-2882",
     src: HOME_ASSETS.phone,
   },
   {
     id: "mail",
     href: "mailto:jason@hurstfrye.com",
     label: "Email Jason Hurst Frye",
+    tooltip: "jason@hurstfrye.com",
     src: HOME_ASSETS.mail,
   },
   {
     id: "resume",
     href: "/",
     label: "Resume",
+    tooltip: "resume",
     src: HOME_ASSETS.resume,
   },
   {
     id: "linkedin",
     href: "https://www.linkedin.com/in/hurstfrye/",
     label: "LinkedIn",
+    tooltip: "linkedin",
     src: HOME_ASSETS.linkedin,
     external: true,
   },
@@ -67,6 +71,9 @@ export function HomeHud({ visible, onOpenResume }: HomeHudProps) {
                     onClick={onOpenResume}
                   >
                     <img className={styles.contactIcon} src={item.src} alt="" />
+                    <span className={styles.contactTooltip} aria-hidden>
+                      {item.tooltip}
+                    </span>
                   </button>
                 );
               }
@@ -82,6 +89,9 @@ export function HomeHud({ visible, onOpenResume }: HomeHudProps) {
                   target={external ? "_blank" : undefined}
                 >
                   <img className={styles.contactIcon} src={item.src} alt="" />
+                  <span className={styles.contactTooltip} aria-hidden>
+                    {item.tooltip}
+                  </span>
                 </a>
               );
             })}
