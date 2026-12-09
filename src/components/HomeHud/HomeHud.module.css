@@ -86,7 +86,7 @@
 
 .contactTooltip {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 16px);
   left: 50%;
   z-index: 5;
   display: flex;
@@ -117,6 +117,17 @@
   height: 11.5px;
   background: var(--font-color);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: "";
+  transform: translateX(-50%);
+}
+
+/* Keep hover continuous from icon → tooltip after the 16px offset */
+.contactLink::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 48px;
+  height: 16px;
   content: "";
   transform: translateX(-50%);
 }
