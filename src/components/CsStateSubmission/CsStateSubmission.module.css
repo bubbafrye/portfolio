@@ -81,3 +81,30 @@
   text-align: center;
   color: var(--font-color);
 }
+
+@media (max-width: 1024px) {
+  .researchMedia {
+    order: -1;
+    flex: none;
+    width: 100%;
+  }
+
+  .processMedia {
+    order: -1;
+    flex: none;
+    width: 100%;
+  }
+
+  .processMedia img {
+    width: 100%;
+  }
+
+  .processMedia figcaption,
+  .solutionFigure figcaption {
+    width: 100%;
+  }
+
+  .solutionFigure {
+    width: 100%;
+  }
+}

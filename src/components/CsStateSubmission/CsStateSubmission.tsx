@@ -95,7 +95,9 @@ export function CsStateSubmission({
           <ul>
             <li>{c.user.audience}</li>
           </ul>
-          <p>Problem to be Solved:</p>
+          <p>
+            <span className={blockStyles.label}>Problem to be Solved:</span>
+          </p>
           <ul>
             <li>{c.user.problem}</li>
           </ul>
@@ -109,9 +111,9 @@ export function CsStateSubmission({
           <ul>
             <li>{c.process.ideation}</li>
           </ul>
-          <p className={blockStyles.subheading}>Execution:</p>
           <div className={blockStyles.processSplit}>
             <div className={blockStyles.processSplitCopy}>
+              <p className={blockStyles.subheading}>Execution:</p>
               <ul>
                 {c.process.executionBullets.map((item) => (
                   <li key={item}>{item}</li>

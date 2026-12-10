@@ -91,7 +91,9 @@ export function CsDragDrop({
           <ul>
             <li>{c.user.audience}</li>
           </ul>
-          <p>Problem to be Solved:</p>
+          <p>
+            <span className={blockStyles.label}>Problem to be Solved:</span>
+          </p>
           <ul>
             <li>{c.user.problem}</li>
           </ul>
@@ -108,16 +110,14 @@ export function CsDragDrop({
             ))}
           </ul>
           <p className={blockStyles.subheading}>Exploration:</p>
-          <ul className={blockStyles.nestedList}>
-            <li>{c.process.explorationIntro}</li>
-            <ul>
-              {c.process.explorationDetails.map((item) => (
-                <li key={item.term}>
-                  <span className={blockStyles.label}>{item.term} </span>
-                  {item.body}
-                </li>
-              ))}
-            </ul>
+          <p>{c.process.explorationIntro}</p>
+          <ul>
+            {c.process.explorationDetails.map((item) => (
+              <li key={item.term}>
+                <span className={blockStyles.label}>{item.term} </span>
+                {item.body}
+              </li>
+            ))}
           </ul>
           <figure className={blockStyles.processMedia}>
             <video

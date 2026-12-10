@@ -128,6 +128,38 @@
   width: 100%;
 }
 
+/* Figma cs-generic Property 1=mobile — ≤1024px */
+@media (max-width: 1024px) {
+  .inner {
+    gap: 30px;
+    padding: 20px 15px;
+  }
+
+  .overview {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .overviewContent {
+    order: 1;
+    width: 100%;
+    padding: 10px 30px;
+  }
+
+  .heroWrap {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 370 / 191;
+  }
+
+  .overviewTitle {
+    font-size: 40px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel {
     transition: none;

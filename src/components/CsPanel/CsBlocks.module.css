@@ -221,6 +221,10 @@
   min-width: 0;
 }
 
+.processSplitCopy .subheading {
+  margin: 0 0 0.25em;
+}
+
 .processSplitCopy ul {
   margin: 0;
   padding-left: 33px;
@@ -322,4 +326,106 @@
 
 .nestedList ul {
   list-style: disc;
+}
+
+/* Figma cs-generic Property 1=mobile — ≤1024px: stack rows, full-width media */
+@media (max-width: 1024px) {
+  .heading {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .quoteRow {
+    flex-direction: column;
+    padding-inline: var(--spacing-lg);
+  }
+
+  .researchRow {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .researchMedia {
+    order: -1;
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .researchMedia img {
+    aspect-ratio: 461 / 391;
+    object-fit: contain;
+  }
+
+  .processSplit {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    align-items: stretch;
+  }
+
+  .processSplitMedia {
+    order: -1;
+    flex: none;
+    width: 100%;
+  }
+
+  .processSplitMedia img,
+  .processSplitMedia video {
+    width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .processSplitMedia figcaption {
+    width: 100%;
+  }
+
+  .processMedia img,
+  .processMedia video {
+    width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .solutionRow,
+  .solutionRowEqual {
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .solutionImage {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .solutionMedia {
+    width: 100%;
+  }
+
+  .solutionMedia video {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .dualInset {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .insetCard {
+    min-height: 180px;
+    width: 100%;
+  }
+
+  .insetCard h3 {
+    height: auto;
+  }
+
+  .insetCard p {
+    font-size: var(--font-med);
+  }
 }
