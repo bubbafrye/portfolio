@@ -173,9 +173,28 @@
   }
 }
 
-.root:focus-visible {
-  outline: 2px solid var(--font-color);
-  outline-offset: 2px;
+/* Outline paints under overflowing pointer chrome; use a ring above it. */
+.root:focus {
+  outline: none;
+}
+
+.root:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 2;
+  border: 2px solid var(--font-color);
+  border-radius: calc(var(--button-radius) + 4px);
+  pointer-events: none;
+}
+
+/* Hover/selected pointer extends ~24% past the content edge. */
+.rootPointDown:focus-visible::after {
+  bottom: -18px;
+}
+
+.rootPointUp:focus-visible::after {
+  top: -18px;
 }
 
 .root:disabled {
