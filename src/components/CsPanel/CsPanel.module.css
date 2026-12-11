@@ -70,6 +70,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Radius comes from .heroWrap overflow clip only — avoid double-rounding gaps */
+  border-radius: 0;
 }
 
 .overviewContent {
@@ -153,6 +155,7 @@
     max-width: 100%;
     height: auto;
     aspect-ratio: 370 / 191;
+    border-radius: 20px; /* Figma mobile img 3480:3009 */
   }
 
   .overviewTitle {
